@@ -11,6 +11,7 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.kafka.config.ConcurrentKafkaListenerContainerFactory;
 import org.springframework.kafka.core.*;
 import org.springframework.kafka.listener.RecordInterceptor;
+import org.springframework.lang.NonNull;
 
 import java.util.HashMap;
 
@@ -22,29 +23,27 @@ public class StringConsumerConfig {
     private KafkaProperties kafkaProperties;
 
     @Bean
-    public ConsumerFactory<String,String> consumerFactory(){
-        var configs = new HashMap<String,Object>();
-        configs.put(AdminClientConfig.BOOTSTRAP_SERVERS_CONFIG,kafkaProperties.getBootstrapServers());
+    public ConsumerFactory<String, String> consumerFactory() {
+        var configs = new HashMap<String, Object>();
+        configs.put(AdminClientConfig.BOOTSTRAP_SERVERS_CONFIG, kafkaProperties.getBootstrapServers());
         configs.put(ConsumerConfig.KEY_DESERIALIZER_CLASS_CONFIG, StringDeserializer.class);
-        configs.put(ConsumerConfig.VALUE_DESERIALIZER_CLASS_CONFIG,StringDeserializer.class);
+        configs.put(ConsumerConfig.VALUE_DESERIALIZER_CLASS_CONFIG, StringDeserializer.class);
         return new DefaultKafkaConsumerFactory<>(configs);
     }
 
     @Bean
-    public ConcurrentKafkaListenerContainerFactory<String,String> validMessageContainerFactory(ConsumerFactory<String,String> consumerFactory){
-        var factory = new ConcurrentKafkaListenerContainerFactory<String,String>();
+    public ConcurrentKafkaListenerContainerFactory<String, String> validMessageContainerFactory(@NonNull ConsumerFactory<String, String> consumerFactory) {
+        var factory = new ConcurrentKafkaListenerContainerFactory<String, String>();
         factory.setConsumerFactory(consumerFactory);
+        factory.setConcurrency(3);
         factory.setRecordInterceptor(validMessage());
         return factory;
     }
 
-    //interceptor
-
-    private RecordInterceptor<String,String> validMessage(){
-        return (record,consumer) -> {
-            if(record.value().contains("pan")){
+    private @NonNull RecordInterceptor<String, String> validMessage() {
+        return (record, consumer) -> {
+            if (record.value().contains("pan")) {
                 log.info("Contiene la palabra pan");
-                return record;
             }
             return record;
         };

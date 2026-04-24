@@ -10,29 +10,28 @@ import org.springframework.stereotype.Component;
 public class StrConsumerListener {
 
     @KafkaListener(groupId = "group-1",
-            topicPartitions = @TopicPartition(topic = "str-topic",partitions = {"0"})
-            ,containerFactory = "validMessageContainerFactory")
-    public void listener1(String message){
-        log.info("LISTENER1 ::: Recibiendo un mensaje {}",message);
+            topicPartitions = @TopicPartition(topic = "str-topic", partitions = {"0"}),
+            containerFactory = "validMessageContainerFactory")
+    public void listener1(String message) {
+        log.info("LISTENER1 ::: {}", message);
     }
 
     @KafkaListener(groupId = "group-1",
-            topicPartitions = @TopicPartition(topic = "topico-2",partitions = {"1"})
-            ,containerFactory = "validMessageContainerFactory")
-    public void listener4(String message){
-        log.info("LISTENER1 ::: Recibiendo un mensaje {}",message);
+            topicPartitions = @TopicPartition(topic = "topico-2", partitions = {"1"}),
+            containerFactory = "validMessageContainerFactory")
+    public void listener4(String message) {
+        log.info("LISTENER4 ::: {}", message);
     }
 
     @KafkaListener(groupId = "group-1",
-            topicPartitions = @TopicPartition(topic = "str-topic",partitions = {"1"})
-            ,containerFactory = "validMessageContainerFactory")
-    public void listener2(String message){
-        log.info("LISTENER2 ::: Recibiendo un mensaje {}",message);
+            topicPartitions = @TopicPartition(topic = "str-topic", partitions = {"1"}),
+            containerFactory = "validMessageContainerFactory")
+    public void listener2(String message) {
+        log.info("LISTENER2 ::: {}", message);
     }
 
-    @KafkaListener(groupId = "group-2",topics = "str-topic",containerFactory = "validMessageContainerFactory")
-    public void listener3(String message){
-        log.info("LISTENER3 ::: Recibiendo un mensaje {}",message);
+    @KafkaListener(groupId = "group-2", topics = "str-topic", containerFactory = "validMessageContainerFactory")
+    public void listener3(String message) {
+        log.info("LISTENER3 ::: {}", message);
     }
-
 }

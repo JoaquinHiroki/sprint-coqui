@@ -1,6 +1,20 @@
 server:
   port: 8100
+
 spring:
   kafka:
+    bootstrap-servers: localhost:29092
     consumer:
-      bootstrap-servers: localhost:9092
+      bootstrap-servers: localhost:29092
+
+  datasource:
+    url: jdbc:mysql://localhost:3308/kafka_db?createDatabaseIfNotExist=true
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    database-platform: org.hibernate.dialect.MySQLDialect

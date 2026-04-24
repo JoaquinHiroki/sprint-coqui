@@ -1,0 +1,4 @@
+python-consumer/venv/
+**/target/
+**/.DS_Store
+**/node_modules/
